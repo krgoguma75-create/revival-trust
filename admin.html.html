@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <title>법무법인 준 - 관리자 모드</title>
+    <style>
+        body { font-family: 'Malgun Gothic', sans-serif; padding: 30px; background-color: #f5f7fa; }
+        .admin-container { background: #fff; padding: 30px; border-radius: 12px; box-shadow: 0 8px 24px rgba(10,30,63,0.1); max-width: 1200px; margin: 0 auto; }
+        h2 { color: #0a1e3f; border-bottom: 2px solid #0a1e3f; padding-bottom: 15px; margin-top: 0; }
+        table { width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 15px; }
+        th, td { border: 1px solid #d4d4d4; padding: 14px; text-align: left; }
+        th { background-color: #0a1e3f; color: white; font-weight: bold; }
+        tr:hover { background-color: #f4f8fd; }
+        .empty-msg { text-align: center; padding: 40px; color: #8a8a8a; font-size: 16px; }
+        .btn-group { margin-top: 20px; text-align: right; }
+        .clear-btn { padding: 12px 24px; background: #e53935; color: white; border: none; border-radius: 4px; cursor: pointer; font-weight: bold; transition: 0.2s; }
+        .clear-btn:hover { background: #c62828; }
+    </style>
+</head>
+<body>
+
+<div class="admin-container">
+    <h2>📋 접수된 상담 신청 목록 (로컬 저장소)</h2>
+    <table>
+        <thead>
+            <tr>
+                <th style="width: 15%">신청 시간</th>
+                <th style="width: 10%">이름</th>
+                <th style="width: 15%">연락처</th>
+                <th style="width: 60%">상담 분야 및 문의 내용</th>
+            </tr>
+        </thead>
+        <tbody id="list-body">
+            </tbody>
+    </table>
+    <div class="btn-group">
+        <button class="clear-btn" onclick="clearData()">전체 데이터 삭제하기</button>
+    </div>
+</div>
+
+<script>
+    // 랜딩페이지에서 브라우저 메모리에 몰래 저장해둔 데이터 불러오기
+    function loadData() {
+        // 'lawyerConsults'라는 이름표가 붙은 데이터를 찾아서 가져옵니다
+        const savedData = JSON.parse(localStorage.getItem('lawyerConsults')) || [];
+        const listBody = document.getElementById('list-body');
+        
+        if (savedData.length === 0) {
+            listBody.innerHTML = '<tr><td colspan="4" class="empty-msg">아직 접수된 상담 신청이 없습니다.</td></tr>';
+            return;
+        }
+
+        // 최신 신청이 위로 오게 순서를 뒤집습니다
+        savedData.reverse(); 
+
+        // 표(Table)에 데이터 그려넣기
+        let html = '';
+        savedData.forEach(function(item) {
+            html += `
+                <tr>
+                    <td>${item.date}</td>
+                    <td><strong>${item.name}</strong></td>
+                    <td>${item.phone}</td>
+                    <td>${item.memo}</td>
+                </tr>
+            `;
+        });
+        listBody.innerHTML = html;
+    }
+
+    // 데이터 전체 삭제 기능 (테스트 후 지울 때 사용)
+    function clearData() {
+        if(confirm("정말 모든 상담 내역을 삭제하시겠습니까? (복구 불가능)")) {
+            localStorage.removeItem('lawyerConsults');
+            loadData(); // 화면 갱신
+        }
+    }
+
+    // 관리자 페이지가 열리자마자 바로 데이터 불러오기 실행
+    window.onload = loadData;
+</script>
+
+</body>
+</html>

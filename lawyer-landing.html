@@ -1,0 +1,1385 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>법무법인 준 | 도산·회생·파산 전문 변호사</title>
+<meta name="description" content="기업회생, 개인회생, 법인파산, 개인파산 전문. 15년 경력의 도산 전문 변호사가 새로운 출발을 도와드립니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;700;900&family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+/* ===== Reset & Base ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --navy-900: #0a1e3f;
+  --navy-800: #112a55;
+  --navy-700: #1a3a6e;
+  --blue-600: #1e4d8b;
+  --blue-500: #2e6bb8;
+  --blue-400: #4a8ad4;
+  --blue-100: #e8f0fb;
+  --blue-50: #f4f8fd;
+  --gold: #c9a961;
+  --gold-light: #e0c590;
+  --gray-900: #1a1a1a;
+  --gray-700: #4a4a4a;
+  --gray-500: #8a8a8a;
+  --gray-300: #d4d4d4;
+  --gray-100: #f5f7fa;
+  --white: #ffffff;
+  --shadow-sm: 0 2px 8px rgba(10, 30, 63, 0.06);
+  --shadow-md: 0 8px 24px rgba(10, 30, 63, 0.1);
+  --shadow-lg: 0 20px 50px rgba(10, 30, 63, 0.15);
+}
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Noto Sans KR', sans-serif;
+  color: var(--gray-900);
+  line-height: 1.7;
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+h1, h2, h3, h4 { font-family: 'Noto Serif KR', serif; letter-spacing: -0.02em; line-height: 1.3; }
+a { text-decoration: none; color: inherit; }
+img { max-width: 100%; display: block; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+.container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+/* ===== Header ===== */
+.header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(255, 255, 255, 0.97);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-sm);
+  transition: all 0.3s ease;
+}
+.header-inner {
+  display: flex; align-items: center; justify-content: space-between;
+  height: 80px;
+}
+.logo {
+  display: flex; align-items: center; gap: 12px;
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px; font-weight: 900;
+  color: var(--navy-900);
+}
+.logo i { color: var(--gold); font-size: 28px; }
+.logo span { color: var(--blue-600); }
+.nav { display: flex; gap: 36px; }
+.nav a {
+  font-size: 15px; font-weight: 500; color: var(--gray-700);
+  transition: color 0.2s; position: relative;
+}
+.nav a:hover { color: var(--blue-600); }
+.nav a::after {
+  content: ''; position: absolute; bottom: -6px; left: 0;
+  width: 0; height: 2px; background: var(--gold);
+  transition: width 0.3s ease;
+}
+.nav a:hover::after { width: 100%; }
+.header-cta {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--navy-900); color: var(--white);
+  padding: 12px 24px; border-radius: 4px;
+  font-size: 14px; font-weight: 700;
+  transition: all 0.3s ease;
+}
+.header-cta:hover { background: var(--blue-600); transform: translateY(-2px); }
+.mobile-toggle { display: none; font-size: 24px; color: var(--navy-900); }
+
+/* ===== Hero ===== */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex; align-items: center;
+  background:
+    linear-gradient(135deg, rgba(10, 30, 63, 0.92) 0%, rgba(30, 77, 139, 0.85) 100%),
+    url('https://images.unsplash.com/photo-1589994965851-a8f479c573a9?auto=format&fit=crop&w=1920&q=80') center/cover;
+  color: var(--white);
+  padding-top: 80px;
+  overflow: hidden;
+}
+.hero::before {
+  content: '';
+  position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+  background:
+    radial-gradient(circle at 20% 30%, rgba(201, 169, 97, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(74, 138, 212, 0.2) 0%, transparent 50%);
+  pointer-events: none;
+}
+.hero-content { position: relative; z-index: 2; max-width: 800px; }
+.hero-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(201, 169, 97, 0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold-light);
+  padding: 8px 18px;
+  border-radius: 50px;
+  font-size: 13px; font-weight: 500;
+  margin-bottom: 28px;
+  animation: fadeInUp 0.8s ease 0.1s both;
+}
+.hero h1 {
+  font-size: clamp(36px, 5vw, 60px);
+  font-weight: 900;
+  margin-bottom: 24px;
+  animation: fadeInUp 0.8s ease 0.2s both;
+}
+.hero h1 .highlight { color: var(--gold-light); }
+.hero h1 .line { display: block; }
+.hero-sub {
+  font-size: clamp(16px, 1.8vw, 20px);
+  color: rgba(255, 255, 255, 0.85);
+  margin-bottom: 40px;
+  max-width: 640px;
+  font-weight: 300;
+  animation: fadeInUp 0.8s ease 0.3s both;
+}
+.hero-cta-group {
+  display: flex; gap: 16px; flex-wrap: wrap;
+  animation: fadeInUp 0.8s ease 0.4s both;
+}
+.btn-primary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: var(--gold); color: var(--navy-900);
+  padding: 18px 36px; border-radius: 4px;
+  font-size: 16px; font-weight: 700;
+  transition: all 0.3s ease;
+  box-shadow: 0 8px 24px rgba(201, 169, 97, 0.3);
+}
+.btn-primary:hover { background: var(--gold-light); transform: translateY(-3px); box-shadow: 0 12px 32px rgba(201, 169, 97, 0.4); }
+.btn-secondary {
+  display: inline-flex; align-items: center; gap: 10px;
+  background: transparent; color: var(--white);
+  padding: 18px 36px; border-radius: 4px;
+  font-size: 16px; font-weight: 700;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  transition: all 0.3s ease;
+}
+.btn-secondary:hover { background: rgba(255, 255, 255, 0.1); border-color: var(--white); }
+
+.hero-stats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+  margin-top: 80px;
+  padding-top: 40px;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  animation: fadeInUp 0.8s ease 0.5s both;
+}
+.stat-item .num {
+  font-family: 'Noto Serif KR', serif;
+  font-size: clamp(28px, 3.5vw, 44px);
+  font-weight: 900;
+  color: var(--gold-light);
+  line-height: 1;
+}
+.stat-item .num .small { font-size: 0.5em; color: rgba(255, 255, 255, 0.7); margin-left: 4px; }
+.stat-item .label {
+  font-size: 14px; color: rgba(255, 255, 255, 0.7);
+  margin-top: 8px;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* ===== Section Common ===== */
+section { padding: 100px 0; }
+.section-header { text-align: center; margin-bottom: 64px; }
+.section-tag {
+  display: inline-block;
+  font-size: 13px; font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--blue-600);
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+.section-tag::before, .section-tag::after {
+  content: ''; display: inline-block;
+  width: 24px; height: 1px;
+  background: var(--gold);
+  vertical-align: middle;
+  margin: 0 12px;
+}
+.section-title {
+  font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 900;
+  color: var(--navy-900);
+  margin-bottom: 16px;
+}
+.section-desc {
+  font-size: 17px; color: var(--gray-700);
+  max-width: 700px; margin: 0 auto;
+  font-weight: 300;
+}
+
+/* ===== Practice Areas ===== */
+.practice { background: var(--blue-50); }
+.practice-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+.practice-card {
+  background: var(--white);
+  border-radius: 8px;
+  padding: 40px 32px;
+  text-align: center;
+  transition: all 0.4s ease;
+  border-top: 4px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+.practice-card::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; height: 4px;
+  background: linear-gradient(90deg, var(--blue-600), var(--gold));
+  transform: scaleX(0); transform-origin: left;
+  transition: transform 0.4s ease;
+}
+.practice-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+.practice-card:hover::before { transform: scaleX(1); }
+.practice-icon {
+  width: 80px; height: 80px;
+  margin: 0 auto 24px;
+  background: var(--blue-100);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 32px; color: var(--blue-600);
+  transition: all 0.4s ease;
+}
+.practice-card:hover .practice-icon {
+  background: var(--navy-900); color: var(--gold-light);
+  transform: rotateY(360deg);
+}
+.practice-card h3 {
+  font-size: 22px; color: var(--navy-900);
+  margin-bottom: 12px;
+}
+.practice-card p {
+  font-size: 15px; color: var(--gray-700);
+  line-height: 1.7;
+}
+.practice-card ul {
+  list-style: none; margin-top: 16px;
+  text-align: left;
+}
+.practice-card ul li {
+  font-size: 14px; color: var(--gray-700);
+  padding: 4px 0 4px 20px; position: relative;
+}
+.practice-card ul li::before {
+  content: '\f00c'; font-family: 'Font Awesome 6 Free'; font-weight: 900;
+  position: absolute; left: 0; color: var(--gold);
+  font-size: 11px; top: 8px;
+}
+
+/* ===== About / Profile ===== */
+.about { background: var(--white); }
+.about-grid {
+  display: grid; grid-template-columns: 1fr 1.2fr;
+  gap: 64px; align-items: center;
+}
+.about-image {
+  position: relative;
+  border-radius: 8px; overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.about-image img { width: 100%; height: 560px; object-fit: cover; }
+.about-image::after {
+  content: ''; position: absolute;
+  bottom: -20px; right: -20px;
+  width: 120px; height: 120px;
+  background: var(--gold);
+  z-index: -1; border-radius: 8px;
+}
+.about-badge {
+  position: absolute; bottom: 24px; left: 24px;
+  background: var(--navy-900); color: var(--white);
+  padding: 16px 24px; border-radius: 4px;
+  display: flex; align-items: center; gap: 12px;
+}
+.about-badge i { font-size: 28px; color: var(--gold); }
+.about-badge .yrs { font-family: 'Noto Serif KR', serif; font-size: 28px; font-weight: 900; line-height: 1; }
+.about-badge .txt { font-size: 13px; opacity: 0.8; }
+
+.about-content .section-tag { display: block; text-align: left; }
+.about-content .section-tag::before { display: none; }
+.about-content .section-tag::after { display: none; }
+.about-content .section-title { text-align: left; margin-bottom: 24px; }
+.about-content > p {
+  font-size: 16px; color: var(--gray-700); line-height: 1.9;
+  margin-bottom: 32px;
+}
+.profile-info {
+  background: var(--blue-50);
+  border-left: 4px solid var(--gold);
+  padding: 24px 28px;
+  margin-bottom: 32px;
+  border-radius: 4px;
+}
+.profile-info h4 {
+  font-size: 18px; color: var(--navy-900);
+  margin-bottom: 12px;
+  font-family: 'Noto Sans KR', sans-serif; font-weight: 700;
+}
+.profile-info p { font-size: 15px; color: var(--gray-700); }
+.profile-info p strong { color: var(--blue-600); font-weight: 700; }
+
+.career-list { list-style: none; }
+.career-list li {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 0;
+  border-bottom: 1px dashed var(--gray-300);
+  font-size: 15px; color: var(--gray-700);
+}
+.career-list li:last-child { border-bottom: none; }
+.career-list .year {
+  font-family: 'Noto Serif KR', serif; font-weight: 700;
+  color: var(--blue-600); min-width: 70px;
+  font-size: 15px;
+}
+
+/* ===== Cases ===== */
+.cases {
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: var(--white);
+  position: relative;
+  overflow: hidden;
+}
+.cases::before {
+  content: ''; position: absolute;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background-image:
+    radial-gradient(circle at 10% 20%, rgba(201, 169, 97, 0.08) 0%, transparent 40%),
+    radial-gradient(circle at 90% 80%, rgba(74, 138, 212, 0.1) 0%, transparent 40%);
+  pointer-events: none;
+}
+.cases .section-title { color: var(--white); }
+.cases .section-desc { color: rgba(255, 255, 255, 0.75); }
+.cases .section-tag { color: var(--gold-light); }
+.cases-grid {
+  position: relative; z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+}
+.case-card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+  padding: 36px 32px;
+  transition: all 0.4s ease;
+  backdrop-filter: blur(10px);
+}
+.case-card:hover {
+  background: rgba(201, 169, 97, 0.08);
+  border-color: var(--gold);
+  transform: translateY(-6px);
+}
+.case-tag {
+  display: inline-block;
+  font-size: 12px; font-weight: 700;
+  background: var(--gold);
+  color: var(--navy-900);
+  padding: 4px 12px; border-radius: 50px;
+  margin-bottom: 20px;
+}
+.case-card h3 {
+  font-size: 20px; color: var(--white);
+  margin-bottom: 16px; line-height: 1.5;
+}
+.case-card p {
+  font-size: 14px; color: rgba(255, 255, 255, 0.75);
+  margin-bottom: 24px;
+}
+.case-result {
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  display: flex; align-items: center; gap: 10px;
+  font-size: 14px;
+}
+.case-result i { color: var(--gold); }
+.case-result strong { color: var(--gold-light); font-weight: 700; }
+
+/* ===== Contact Form ===== */
+.contact { background: var(--blue-50); }
+.contact-wrap {
+  display: grid; grid-template-columns: 1fr 1.5fr;
+  gap: 48px;
+  background: var(--white);
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-lg);
+}
+.contact-info {
+  background: linear-gradient(135deg, var(--navy-900), var(--blue-600));
+  color: var(--white);
+  padding: 56px 48px;
+  position: relative;
+  overflow: hidden;
+}
+.contact-info::before {
+  content: ''; position: absolute;
+  top: -50%; right: -50%;
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, rgba(201, 169, 97, 0.2) 0%, transparent 70%);
+}
+.contact-info h3 {
+  font-size: 28px; color: var(--white);
+  margin-bottom: 16px;
+  position: relative;
+}
+.contact-info > p {
+  font-size: 15px; color: rgba(255, 255, 255, 0.8);
+  margin-bottom: 40px;
+  position: relative;
+}
+.contact-detail {
+  display: flex; align-items: flex-start; gap: 16px;
+  margin-bottom: 28px;
+  position: relative;
+}
+.contact-detail i {
+  width: 44px; height: 44px;
+  background: rgba(201, 169, 97, 0.2);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--gold-light);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.contact-detail .label {
+  font-size: 13px; color: rgba(255, 255, 255, 0.7);
+  margin-bottom: 4px;
+}
+.contact-detail .value {
+  font-size: 16px; font-weight: 500; color: var(--white);
+}
+.contact-detail .value.big {
+  font-family: 'Noto Serif KR', serif;
+  font-size: 22px; font-weight: 700;
+  color: var(--gold-light);
+}
+
+.contact-form { padding: 56px 48px; }
+.contact-form h3 {
+  font-size: 24px; color: var(--navy-900);
+  margin-bottom: 8px;
+}
+.contact-form > p {
+  font-size: 14px; color: var(--gray-500);
+  margin-bottom: 32px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 13px; font-weight: 500;
+  color: var(--gray-700); margin-bottom: 8px;
+}
+.form-group label .req { color: #e53935; margin-left: 2px; }
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid var(--gray-300);
+  border-radius: 4px;
+  font-size: 15px;
+  font-family: inherit;
+  background: var(--white);
+  transition: all 0.2s ease;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--blue-600);
+  box-shadow: 0 0 0 3px rgba(30, 77, 139, 0.1);
+}
+.form-group textarea { resize: vertical; min-height: 120px; }
+.form-check {
+  display: flex; align-items: flex-start; gap: 8px;
+  margin-bottom: 24px;
+  font-size: 13px; color: var(--gray-700);
+}
+.form-check input { margin-top: 4px; }
+.form-check a { color: var(--blue-600); text-decoration: underline; }
+.form-submit {
+  width: 100%;
+  background: var(--navy-900);
+  color: var(--white);
+  padding: 18px;
+  border-radius: 4px;
+  font-size: 16px; font-weight: 700;
+  transition: all 0.3s ease;
+  display: flex; align-items: center; justify-content: center; gap: 10px;
+}
+.form-submit:hover {
+  background: var(--blue-600);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+/* ===== Location ===== */
+.location { background: var(--white); }
+.location-wrap {
+  display: grid; grid-template-columns: 1.2fr 1fr;
+  gap: 0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-md);
+}
+.location-map {
+  background: var(--gray-100);
+  min-height: 480px;
+  position: relative;
+}
+.location-map iframe {
+  width: 100%; height: 100%; border: 0;
+  position: absolute; top: 0; left: 0;
+}
+.location-info {
+  padding: 48px;
+  background: var(--white);
+}
+.location-info h3 {
+  font-size: 26px; color: var(--navy-900);
+  margin-bottom: 8px;
+}
+.location-info .addr {
+  font-size: 15px; color: var(--gray-700);
+  margin-bottom: 32px;
+  padding-bottom: 24px;
+  border-bottom: 1px solid var(--gray-300);
+}
+.location-item {
+  display: flex; align-items: flex-start; gap: 16px;
+  padding: 14px 0;
+}
+.location-item i {
+  width: 40px; height: 40px;
+  background: var(--blue-100);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--blue-600);
+  flex-shrink: 0;
+}
+.location-item h4 {
+  font-size: 14px; color: var(--navy-900);
+  margin-bottom: 4px;
+  font-family: 'Noto Sans KR', sans-serif;
+}
+.location-item p { font-size: 14px; color: var(--gray-700); }
+
+/* ===== FAQ ===== */
+.faq { background: var(--blue-50); }
+.faq-list { max-width: 860px; margin: 0 auto; }
+.faq-item {
+  background: var(--white);
+  border-radius: 8px;
+  margin-bottom: 12px;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s ease;
+}
+.faq-item:hover { box-shadow: var(--shadow-md); }
+.faq-question {
+  width: 100%;
+  display: flex; align-items: center; gap: 16px;
+  padding: 24px 28px;
+  text-align: left;
+  font-size: 16px; font-weight: 500;
+  color: var(--navy-900);
+  transition: all 0.3s ease;
+}
+.faq-question .q-icon {
+  width: 32px; height: 32px;
+  background: var(--blue-600);
+  color: var(--white);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Noto Serif KR', serif; font-weight: 900;
+  flex-shrink: 0;
+}
+.faq-question .text { flex: 1; }
+.faq-question .arrow {
+  color: var(--gray-500);
+  transition: transform 0.3s ease;
+}
+.faq-item.active .faq-question .arrow { transform: rotate(180deg); color: var(--gold); }
+.faq-item.active .faq-question { background: var(--blue-50); }
+.faq-answer {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.4s ease, padding 0.4s ease;
+}
+.faq-item.active .faq-answer { max-height: 500px; }
+.faq-answer-inner {
+  padding: 0 28px 28px 76px;
+  font-size: 15px;
+  color: var(--gray-700);
+  line-height: 1.9;
+}
+
+/* ===== Footer ===== */
+.footer {
+  background: var(--navy-900);
+  color: rgba(255, 255, 255, 0.7);
+  padding: 64px 0 32px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 48px;
+  margin-bottom: 48px;
+}
+.footer-brand .logo { color: var(--white); margin-bottom: 16px; }
+.footer-brand .logo span { color: var(--gold-light); }
+.footer-brand p { font-size: 14px; line-height: 1.8; }
+.footer h4 {
+  font-family: 'Noto Sans KR', sans-serif;
+  font-size: 15px; color: var(--white);
+  margin-bottom: 20px;
+}
+.footer ul { list-style: none; }
+.footer ul li { margin-bottom: 10px; font-size: 14px; }
+.footer ul li a { transition: color 0.2s; }
+.footer ul li a:hover { color: var(--gold-light); }
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  font-size: 13px;
+  flex-wrap: wrap; gap: 12px;
+}
+
+/* ===== Floating CTA ===== */
+.floating-cta {
+  position: fixed; bottom: 24px; right: 24px;
+  z-index: 999;
+  display: flex; flex-direction: column; gap: 12px;
+}
+.floating-btn {
+  width: 60px; height: 60px;
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: var(--white);
+  font-size: 22px;
+  box-shadow: var(--shadow-lg);
+  transition: all 0.3s ease;
+  position: relative;
+}
+.floating-btn:hover { transform: scale(1.1) translateY(-4px); }
+.floating-btn.phone { background: var(--gold); color: var(--navy-900); }
+.floating-btn.kakao { background: #FEE500; color: #3C1E1E; }
+.floating-btn.top { background: var(--navy-900); }
+.floating-btn .tip {
+  position: absolute; right: 70px;
+  background: var(--navy-900); color: var(--white);
+  padding: 6px 14px; border-radius: 4px;
+  font-size: 12px; white-space: nowrap;
+  opacity: 0; pointer-events: none;
+  transition: opacity 0.3s ease;
+}
+.floating-btn:hover .tip { opacity: 1; }
+
+/* ===== Responsive ===== */
+@media (max-width: 992px) {
+  .nav { display: none; }
+  .mobile-toggle { display: block; }
+  .header-cta { padding: 10px 18px; font-size: 13px; }
+  .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+  .about-grid, .contact-wrap, .location-wrap { grid-template-columns: 1fr; }
+  .about-image img { height: 400px; }
+  .contact-info, .contact-form, .location-info { padding: 40px 28px; }
+  .location-map { min-height: 320px; }
+  .footer-grid { grid-template-columns: 1fr 1fr; gap: 32px; }
+}
+@media (max-width: 576px) {
+  section { padding: 70px 0; }
+  .container { padding: 0 20px; }
+  .hero { min-height: auto; padding: 120px 0 80px; }
+  .hero-cta-group { flex-direction: column; }
+  .hero-cta-group .btn-primary, .hero-cta-group .btn-secondary { width: 100%; justify-content: center; }
+  .form-row { grid-template-columns: 1fr; }
+  .footer-grid { grid-template-columns: 1fr; }
+  .footer-bottom { flex-direction: column; text-align: center; }
+  .floating-cta { bottom: 16px; right: 16px; }
+  .floating-btn { width: 52px; height: 52px; font-size: 18px; }
+  .faq-answer-inner { padding: 0 20px 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header">
+  <div class="container header-inner">
+    <a href="#" class="logo">
+      <i class="fas fa-balance-scale"></i>
+      법무법인 <span>준</span>
+    </a>
+    <nav class="nav">
+      <a href="#practice">업무분야</a>
+      <a href="#about">변호사 소개</a>
+      <a href="#cases">성공사례</a>
+      <a href="#contact">상담신청</a>
+      <a href="#location">오시는 길</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <a href="tel:02-584-1117" class="header-cta">
+      <i class="fas fa-phone-alt"></i> 02-584-1117
+    </a>
+    <button class="mobile-toggle" aria-label="메뉴">
+      <i class="fas fa-bars"></i>
+    </button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <i class="fas fa-award"></i>
+        대한변호사협회 등록 도산 전문 변호사
+      </div>
+      <h1>
+        <span class="line">막다른 길에서</span>
+        <span class="line"><span class="highlight">새로운 출발</span>을</span>
+        <span class="line">함께 만들어 갑니다</span>
+      </h1>
+      <p class="hero-sub">
+        15년간 1,800건 이상의 회생·파산 사건을 성공적으로 수행해 온 도산 전문 변호사가
+        의뢰인의 경제적 재기를 위해 최선의 해결책을 제시합니다.
+      </p>
+      <div class="hero-cta-group">
+        <a href="#contact" class="btn-primary">
+          <i class="fas fa-comments"></i> 무료 상담 신청
+        </a>
+        <a href="tel:1588-0000" class="btn-secondary">
+          <i class="fas fa-phone"></i> 02-584-1117 전화 상담
+        </a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="num">15<span class="small">년</span></div>
+          <div class="label">도산 전문 경력</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">1,800<span class="small">+</span></div>
+          <div class="label">누적 수임 건수</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">98<span class="small">%</span></div>
+          <div class="label">인가 결정율</div>
+        </div>
+        <div class="stat-item">
+          <div class="num">24<span class="small">시간</span></div>
+          <div class="label">긴급 상담 대응</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="practice" id="practice">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">PRACTICE AREAS</span>
+      <h2 class="section-title">전문 업무 분야</h2>
+      <p class="section-desc">
+        도산 분야 한 길만 걸어온 변호사가 개인과 기업, 모든 단계의 채무 문제에 대한
+        가장 적합한 해결책을 제시해 드립니다.
+      </p>
+    </div>
+    <div class="practice-grid">
+      <div class="practice-card">
+        <div class="practice-icon"><i class="fas fa-building"></i></div>
+        <h3>기업회생</h3>
+        <p>경영난에 처한 기업의 사업 유지와 채무 조정을 통한 회생을 지원합니다.</p>
+        <ul>
+          <li>법인회생 신청·절차</li>
+          <li>ARS·P-Plan 회생</li>
+          <li>회생계획안 작성</li>
+          <li>관계인집회 대응</li>
+        </ul>
+      </div>
+      <div class="practice-card">
+        <div class="practice-icon"><i class="fas fa-user-tie"></i></div>
+        <h3>개인회생</h3>
+        <p>일정한 소득이 있는 개인 채무자의 채무를 최대 90%까지 감면받을 수 있도록 돕습니다.</p>
+        <ul>
+          <li>변제계획안 설계</li>
+          <li>중지·금지명령 신청</li>
+          <li>채권자 이의 대응</li>
+          <li>면책 결정 지원</li>
+        </ul>
+      </div>
+      <div class="practice-card">
+        <div class="practice-icon"><i class="fas fa-industry"></i></div>
+        <h3>법인파산</h3>
+        <p>회생이 어려운 법인의 신속하고 깔끔한 청산을 통해 대표자의 부담을 최소화합니다.</p>
+        <ul>
+          <li>파산신청 및 절차 대리</li>
+          <li>임금·퇴직금 처리</li>
+          <li>대표이사 보증채무 분리</li>
+          <li>세무·노무 동시 대응</li>
+        </ul>
+      </div>
+      <div class="practice-card">
+        <div class="practice-icon"><i class="fas fa-hand-holding-heart"></i></div>
+        <h3>개인파산·면책</h3>
+        <p>변제 능력을 상실한 개인의 모든 채무를 면책하여 경제적 새출발을 도와드립니다.</p>
+        <ul>
+          <li>파산·면책 동시 신청</li>
+          <li>면책 불허가 사유 검토</li>
+          <li>관재인 심문 대응</li>
+          <li>면책 까지 책임</li>
+        </ul>
+      </div>
+      <div class="practice-card">
+        <div class="practice-icon"><i class="fas fa-file-contract"></i></div>
+        <h3>워크아웃·기업구조조정</h3>
+        <p>법원 절차 외 채권금융기관 협의를 통한 자율적 채무조정을 지원합니다.</p>
+        <ul>
+          <li>채권단 협상 대리</li>
+          <li>MOU·약정서 검토</li>
+          <li>출자전환·신규자금 지원</li>
+          <li>구조조정 컨설팅</li>
+        </ul>
+      </div>
+      <div class="practice-card">
+        <div class="practice-icon"><i class="fas fa-shield-alt"></i></div>
+        <h3>도산 관련 소송</h3>
+        <p>부인권 행사, 채권조사확정재판 등 도산 절차 관련 모든 소송을 수행합니다.</p>
+        <ul>
+          <li>부인권 행사 소송</li>
+          <li>채권조사확정재판</li>
+          <li>이사·감사 책임추궁</li>
+          <li>도산 관련 형사 변호</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-image">
+        <img src="https://images.unsplash.com/photo-1655720828018-edd2daec9349?auto=format&fit=crop&w=800&q=80" alt="대표 변호사">
+        <div class="about-badge">
+          <i class="fas fa-gavel"></i>
+          <div>
+            <div class="yrs">15+</div>
+            <div class="txt">Years of Experience</div>
+          </div>
+        </div>
+      </div>
+      <div class="about-content">
+        <span class="section-tag">ATTORNEY PROFILE</span>
+        <h2 class="section-title">의뢰인의 새출발,<br>저의 사명입니다.</h2>
+        <p>
+          도산 분야는 단순히 법률 지식만으로는 부족합니다. 의뢰인 한 분 한 분의 삶과
+          사업, 그리고 다양한 사건 경험을 통해서 절차를 깊이 이해해야만 해결책을 제시할 수 있습니다.
+          지난 15년간 1,800건이 넘는 사건을 맡아오며, 절망의 끝에 서 있던 의뢰인들이
+          다시 일어서는 모습을 지켜보는 것이 저의 가장 큰 보람이었습니다.
+        </p>
+        <div class="profile-info">
+          <h4>문귀연 대표변호사</h4>
+          <p>
+            <strong>대한변호사협회</strong> 등록 도산 전문 변호사 <br>
+            <strong>서울회생법원</strong> 법인파산 관재인 역임
+          </p>
+        </div>
+        <ul class="career-list">
+          <li><span class="year">2024</span><span>(현) 법무법인 준 대표변호사</span></li>
+          <li><span class="year">2018</span><span>(전) 법무법인 리안 대표변호사</span></li>
+          <li><span class="year">2015</span><span>고려대학교 법과대학 대학원(전공:상사법)</span></li>
+          <li><span class="year">2010</span><span>University of Pennsylvania Law School. U.S.A 졸업</span></li>
+          <li><span class="year">2005</span><span>1993년 제35회 사업시험합격</span></li>
+          <li><span class="year">2003</span><span>고려대학교 법과대학 졸업</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cases" id="cases">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">SUCCESS CASES</span>
+      <h2 class="section-title">대표 성공 사례</h2>
+      <p class="section-desc">
+        의뢰인의 비밀 보호를 위해 일부 정보는 각색되었으나, 실제 수행한 사건을 바탕으로 작성되었습니다.
+      </p>
+    </div>
+    <div class="cases-grid">
+      <div class="case-card">
+        <span class="case-tag">법인회생</span>
+        <h3>중견 제조업체 부채 110억, 회생계획 인가</h3>
+        <p>코로나19 여파로 영업이익이 급감한 자동차 부품 제조업체. ARS 절차를 활용하여 핵심 거래처를 유지한 채 회생 절차에 돌입했습니다.</p>
+        <div class="case-result">
+          <i class="fas fa-trophy"></i>
+          <span>채무 <strong>62% 감면</strong>, 10년 분할 변제로 사업 정상화 성공</span>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">개인회생</span>
+        <h3>14억 채무 법인대표 급여 소득자이면서 개인사업자, 변제율 17%로 인가</h3>
+        <p>대한민국 대표 굿즈 사업으로 사업확장 및 해외 진출로 14억 원의 채무를 증대. 급여소득과 사업소득 산정을 위해 수입과 지출 계산으로 8억  7천만원 최대 탕감을 이끌어냈습니다.</p>
+        <div class="case-result">
+          <i class="fas fa-trophy"></i>
+          <span>월 변제금 <strong>청산가치 1억5천</strong>법원에서는 최소 3억 변제하라고 요구</span>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">법인파산</span>
+        <h3>건설사 파산, 대표이사 보증채무 분리 면책</h3>
+        <p>건설경기 악화로 파산에 이른 중소 건설회사. 법인 파산과 동시에 대표이사의 개인파산을 진행하여 연대보증채무까지 정리했습니다.</p>
+        <div class="case-result">
+          <i class="fas fa-trophy"></i>
+          <span>법인 청산 완료, 대표이사 <strong>전액 면책</strong> 결정</span>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">개인파산</span>
+        <h3>사업 실패 자영업자, 2억 5천 채무 전액 면책</h3>
+        <p>유통업 운영 중 채무를 감당할 수 없었으나, 운영중이라는 이유로 다른 사무실에서 파산이 안된다고 했던 50대 자영업자. 면책 불허가 사유 없음을 입증하여 전액 면책에 성공했습니다.</p>
+        <div class="case-result">
+          <i class="fas fa-trophy"></i>
+          <span>신청 <strong>5개월 만에 면책</strong> 결정, 경제활동 재개</span>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">P-Plan</span>
+        <h3>스타트업 P-Plan 회생, 신규투자 유치</h3>
+        <p>유동성 위기에 빠진 IT 스타트업. 사전계획안 회생(P-Plan)을 활용해 신규 투자자를 확보한 상태에서 신속하게 절차를 진행했습니다.</p>
+        <div class="case-result">
+          <i class="fas fa-trophy"></i>
+          <span>신청 후 <strong>5개월 내 인가</strong>, 50억 신규 투자 유치</span>
+        </div>
+      </div>
+      <div class="case-card">
+        <span class="case-tag">부인권 소송</span>
+        <h3>의사 일반회생 부인권 행사, 7억 담보권이 아닌 회생채권으로 </h3>
+        <p>회생 직전 특정 채권자에게 대여한 7억원을 대형로펌을 변호인으로 선임하여 전액 요구하였으나 부인권을 행사하여 승소</p>
+        <div class="case-result">
+          <i class="fas fa-trophy"></i>
+          <span>1·2심 모두 승소, 채권자 <strong>배당률 35%</strong> 달성</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">CONTACT US</span>
+      <h2 class="section-title">무료 상담 신청</h2>
+      <p class="section-desc">
+        남기신 정보는 변호사 확인 후 24시간 이내에 직접 연락드립니다. 모든 상담 내용은 철저히 비밀로 유지됩니다.
+      </p>
+    </div>
+    <div class="contact-wrap">
+      <div class="contact-info">
+        <h3>언제든지 연락주세요</h3>
+        <p>혼자 고민하지 마시고 전문가와 함께 해결책을 찾아보세요.</p>
+        <div class="contact-detail">
+          <i class="fas fa-phone-alt"></i>
+          <div>
+            <div class="label">대표 전화</div>
+            <div class="value big">02-584-1117</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-comment-dots"></i>
+          <div>
+            <div class="label">카톡문의</div>
+            <div class="value"><a href="https://open.kakao.com/o/sTJlvlri" target="_blank">카카오톡 상담 바로가기</a></div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-clock"></i>
+          <div>
+            <div class="label">상담 시간</div>
+            <div class="value">평일 09:00 - 18:00<br>(긴급상담 24시간 가능)</div>
+          </div>
+        </div>
+        <div class="contact-detail">
+          <i class="fas fa-comment-dots"></i>
+          <div>
+            <div class="label">네이버톡 채널</div>
+            <div class="value"><a href="https://talk.naver.com/profile/w5f1dxz" target="_blank">네이버톡 상담 바로가기</a></div>
+          </div>
+        </div>
+      </div>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <h3>상담 신청서</h3>
+        <p>아래 정보를 입력해 주시면 빠른 시일 내에 연락드리겠습니다.</p>
+        <div class="form-row">
+          <div class="form-group">
+            <label>성함<span class="req">*</span></label>
+            <input type="text" name="name" placeholder="홍길동" required>
+          </div>
+          <div class="form-group">
+            <label>연락처<span class="req">*</span></label>
+            <input type="tel" name="phone" placeholder="010-0000-0000" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>상담 분야<span class="req">*</span></label>
+            <select name="category" required>
+              <option value="">선택해 주세요</option>
+              <option value="corp-rehab">기업회생</option>
+              <option value="ind-rehab">개인회생</option>
+              <option value="corp-bank">법인파산</option>
+              <option value="ind-bank">개인파산·면책</option>
+              <option value="workout">워크아웃·구조조정</option>
+              <option value="lawsuit">도산 관련 소송</option>
+              <option value="other">기타</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>채무 규모</label>
+            <select name="amount">
+              <option value="">선택해 주세요</option>
+              <option>5천만원 미만</option>
+              <option>5천만원 ~ 1억원</option>
+              <option>1억원 ~ 5억원</option>
+              <option>5억원 ~ 10억원</option>
+              <option>10억원 이상</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>이메일</label>
+          <input type="email" name="email" placeholder="example@email.com">
+        </div>
+        <div class="form-group">
+          <label>상담 내용<span class="req">*</span></label>
+          <textarea name="message" placeholder="현재 상황과 궁금하신 점을 자유롭게 작성해 주세요." required></textarea>
+        </div>
+        <label class="form-check">
+          <input type="checkbox" required>
+          <span>[필수] 개인정보 수집 및 이용에 동의합니다. <a href="#">자세히 보기</a></span>
+        </label>
+        <button type="submit" class="form-submit">
+          <i class="fas fa-paper-plane"></i> 상담 신청하기
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section class="location" id="location">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">LOCATION</span>
+      <h2 class="section-title">찾아오시는 길</h2>
+      <p class="section-desc">법원 인근에 위치하여 신속한 업무 처리가 가능합니다.</p>
+    </div>
+    <div class="location-wrap">
+    <div class="location-map" style="overflow: hidden; height: 400px; width: 100%;">
+        <img src="map_image.jpg" alt="지도 위치" style="width: 100%; height: 100%; object-fit: cover;">
+    </div>
+</div>
+      <div class="location-info">
+        <h3>법무법인 준</h3>
+        <p class="addr">서울특별시 서초구 반포대로 30길 82, 5층 (서초동, 우서빌딩)</p>
+        <div class="location-item">
+          <i class="fas fa-subway"></i>
+          <div>
+            <h4>지하철</h4>
+            <p>2호선·3호선 교대역 9번 출구 도보 2분<br>서초역 방면으로 직진 첫 번째 횡단보도에서 좌회전 후 80m 직진 좌측 우서빌딩</p>
+          </div>
+        </div>
+        <div class="location-item">
+          <i class="fas fa-bus"></i>
+          <div>
+            <h4>버스</h4>
+            <p>교대역 8번출구 하차</p>
+          </div>
+        </div>
+        <div class="location-item">
+          <i class="fas fa-car"></i>
+          <div>
+            <h4>주차</h4>
+            <p>건물 지상 주차장 (방문 시 2시간 무료)</p>
+          </div>
+        </div>
+        <div class="location-item">
+          <i class="fas fa-clock"></i>
+          <div>
+            <h4>운영 시간</h4>
+            <p>평일 09:00 - 18:00 / 점심 12:00 - 13:00<br>토·일·공휴일 휴무 (사전 예약 시 가능)</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq">
+  <div class="container">
+    <div class="section-header">
+      <span class="section-tag">FAQ</span>
+      <h2 class="section-title">자주 묻는 질문</h2>
+      <p class="section-desc">의뢰인들께서 가장 많이 문의하시는 내용을 정리했습니다.</p>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="q-icon">Q</span>
+          <span class="text">개인회생과 개인파산의 차이는 무엇인가요?</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            개인회생은 일정한 소득이 있는 채무자가 3년 동안 변제 가능한 금액만 갚고 나머지 채무를 면책받는 제도입니다.
+            반면 개인파산은 변제 능력이 전혀 없는 채무자가 모든 재산을 청산하여 채권자들에게 분배한 뒤, 잔여 채무 전부를 면책받는 절차입니다.
+            소득이 있다면 개인회생이, 소득 활동이 어렵다면 개인파산이 적합할 수 있으며, 정확한 판단은 변호사 상담을 통해 결정하시는 것이 좋습니다.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="q-icon">Q</span>
+          <span class="text">상담 비용과 수임료는 어떻게 되나요?</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            <strong>최초 상담은 무료</strong>로 진행해 드리고 있습니다. 사건 수임 시 발생하는 수임료는 채무 규모, 사건의 복잡성, 절차의 종류에 따라 다르며,
+            상담 후 정확한 견적을 제시해 드립니다. 분할 납부도 가능하며, 어려운 형편의 의뢰인에게는 별도 협의를 통해 합리적인 비용으로 조정해 드립니다.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="q-icon">Q</span>
+          <span class="text">기업회생 절차는 얼마나 걸리나요?</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            일반적인 법인회생 절차는 신청부터 인가까지 <strong>약 6개월 ~ 1년</strong>이 소요됩니다.
+            다만 사전계획안 회생(P-Plan)을 활용하면 3개월 이내에 인가받을 수 있고, ARS(자율구조조정 지원) 프로그램을 활용할 경우 더욱 신속한 진행이 가능합니다.
+            의뢰인의 상황에 가장 적합한 절차를 선택하여 진행해 드립니다.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="q-icon">Q</span>
+          <span class="text">회생·파산을 신청하면 가족이나 회사에 알려지나요?</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            개인회생·개인파산 신청 사실 자체는 법원과 채권자들 외에는 공개되지 않습니다. 가족이나 직장에 직접 통보되는 절차는 없습니다.
+            다만 신용정보에는 등록되며, 회생의 경우 변제 완료 시까지, 파산의 경우 면책 결정 후 5년간 신용 거래에 일부 제한이 있을 수 있습니다.
+            직장 급여에 대해서는 가용소득 산정을 위한 자료만 필요할 뿐, 직장에 신청 사실이 통보되지는 않습니다.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="q-icon">Q</span>
+          <span class="text">면책 불허가 사유에는 어떤 것들이 있나요?</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            면책 불허가 사유로는 ① 재산의 은닉·손괴, ② 도박·낭비·사행행위로 인한 현저한 재산 감소, ③ 허위 채권자 목록 제출, ④ 신청 전 1년 내 사기적 신용 거래,
+            ⑤ 과거 7년 내 면책 결정을 받은 경우 등이 있습니다.
+            다만 이런 사유가 있더라도 <strong>재량 면책</strong>이 가능한 경우가 많으므로, 포기하지 마시고 반드시 전문 변호사와 상담하시기 바랍니다.
+          </div>
+        </div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-question">
+          <span class="q-icon">Q</span>
+          <span class="text">대표이사의 보증채무도 함께 정리할 수 있나요?</span>
+          <i class="fas fa-chevron-down arrow"></i>
+        </button>
+        <div class="faq-answer">
+          <div class="faq-answer-inner">
+            네, 가능합니다. 법인의 회생 또는 파산 절차와는 별개로 대표이사 개인의 회생·파산 절차를 동시에 또는 순차적으로 진행할 수 있습니다.
+            특히 법인 채무에 대해 연대보증을 선 대표이사의 경우, 법인의 도산 절차만으로는 보증채무가 해소되지 않으므로 별도의 개인 도산 절차가 반드시 필요합니다.
+            저희는 법인과 대표이사의 절차를 통합 설계하여 의뢰인의 부담을 최소화해 드립니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo">
+          <i class="fas fa-balance-scale"></i>
+          법무법인 <span>준</span>
+        </div>
+        <p>
+          도산 분야 한 길만 걸어온 전문가들이 의뢰인의 새로운 출발을 함께 만들어 갑니다.
+          비밀은 철저히, 상담은 정직하게.
+        </p>
+      </div>
+      <div>
+        <h4>업무 분야</h4>
+        <ul>
+          <li><a href="#practice">기업회생</a></li>
+          <li><a href="#practice">개인회생</a></li>
+          <li><a href="#practice">법인파산</a></li>
+          <li><a href="#practice">개인파산</a></li>
+          <li><a href="#practice">워크아웃</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>바로가기</h4>
+        <ul>
+          <li><a href="#about">변호사 소개</a></li>
+          <li><a href="#cases">성공 사례</a></li>
+          <li><a href="#contact">상담 신청</a></li>
+          <li><a href="#location">오시는 길</a></li>
+          <li><a href="#faq">자주 묻는 질문</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>연락처</h4>
+        <ul>
+          <li><i class="fas fa-phone"></i> 02-584-1117</li>
+          <li><i class="fas fa-comment-dots"></i> https://open.kakao.com/o/sTJlvlri</li>
+          <li><i class="fas fa-map-marker-alt"></i> 서울 서초구 반포대로30길 82 우서빌딩 5층</li>
+          <li><i class="fas fa-clock"></i> 평일 09:00 - 18:00</li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div>© 2024 법무법인 준. All Rights Reserved.</div>
+      <div>
+        <a href="#" style="margin-right: 16px;">개인정보처리방침</a>
+        <a href="#">이용약관</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div class="floating-cta">
+  <a href="tel:02-584-1117" class="floating-btn phone">
+    <i class="fas fa-phone-alt"></i>
+    <span class="tip">전화 상담</span>
+  </a>
+  <a href="https://open.kakao.com/o/sTJlvlri" target="_blank" class="floating-btn kakao">
+    <i class="fas fa-comment"></i>
+    <span class="tip">카카오톡 상담</span>
+  </a>
+  <button class="floating-btn top" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+    <i class="fas fa-arrow-up"></i>
+    <span class="tip">맨 위로</span>
+  </button>
+</div>
+
+<script>
+// FAQ 아코디언
+document.querySelectorAll('.faq-question').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const item = btn.parentElement;
+    const isActive = item.classList.contains('active');
+    document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('active'));
+    if (!isActive) item.classList.add('active');
+  });
+});
+
+// 헤더 스크롤 효과
+window.addEventListener('scroll', () => {
+  const header = document.querySelector('.header');
+  if (window.scrollY > 50) {
+    header.style.boxShadow = '0 4px 20px rgba(10, 30, 63, 0.1)';
+  } else {
+    header.style.boxShadow = 'var(--shadow-sm)';
+  }
+});
+
+// 폼 제출 (여기가 관리자 모드로 데이터 보내주는 부분입니다!)
+function handleSubmit(e) {
+  e.preventDefault();
+
+  // 1. 입력된 값 가져오기
+  const form = e.target;
+  const name = form.querySelector('[name="name"]').value;
+  const phone = form.querySelector('[name="phone"]').value;
+  const message = form.querySelector('[name="message"]').value;
+  
+  // select 박스의 값(상담분야)도 가져옵니다
+  const categorySelect = form.querySelector('[name="category"]');
+  const categoryText = categorySelect.options[categorySelect.selectedIndex].text;
+  
+  const date = new Date().toLocaleString(); // 신청 시간
+
+  // 2. 저장할 데이터 묶기 (문의 내용 앞에 상담분야도 붙여줍니다)
+  const newData = { 
+    date: date, 
+    name: name, 
+    phone: phone, 
+    memo: `[${categoryText}] ${message}` 
+  };
+
+  // 3. 브라우저 메모리에 저장
+  let savedData = JSON.parse(localStorage.getItem('lawyerConsults')) || [];
+  savedData.push(newData);
+  localStorage.setItem('lawyerConsults', JSON.stringify(savedData));
+
+  // 4. 완료 알림 및 폼 초기화
+  alert('상담 신청이 접수되었습니다.\n빠른 시일 내에 연락드리겠습니다.');
+  form.reset();
+}
+
+// 모바일 메뉴 토글
+document.querySelector('.mobile-toggle').addEventListener('click', () => {
+  const nav = document.querySelector('.nav');
+  if (nav.style.display === 'flex') {
+    nav.style.display = 'none';
+  } else {
+    nav.style.display = 'flex';
+    nav.style.position = 'absolute';
+    nav.style.top = '80px';
+    nav.style.left = '0';
+    nav.style.right = '0';
+    nav.style.flexDirection = 'column';
+    nav.style.background = 'white';
+    nav.style.padding = '24px';
+    nav.style.boxShadow = 'var(--shadow-md)';
+    nav.style.gap = '16px';
+  }
+});
+
+// 스크롤 시 등장 애니메이션
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.practice-card, .case-card, .faq-item, .location-item').forEach(el => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(30px)';
+  el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+
+</body>
+</html>
